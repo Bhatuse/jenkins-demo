@@ -4,7 +4,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = "bhatuse2/devops-demo"
-        IMAGE_TAG = "${BUILD_NUMBER}"
+        IMAGE_TAG = "latest"
         CONTAINER_NAME = "devops-container"
         PORT = "8081"
     }
@@ -54,7 +54,6 @@ pipeline {
                 echo 'Pushing image to DockerHub...'
 
                 sh '''
-                docker push $IMAGE_NAME:$IMAGE_TAG
                 docker push $IMAGE_NAME:latest
                 '''
             }
